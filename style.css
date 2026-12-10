@@ -1,0 +1,180 @@
+  :root{--ink:#e8e2d6;--gold:#b8935a;--frame:#241b10}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:#050508;color:var(--ink);overflow:hidden;user-select:none;-webkit-user-select:none;
+       font-family:ui-sans-serif,system-ui,'Segoe UI',Roboto,sans-serif}
+  button{font:inherit;color:inherit}
+
+  #viewport{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab}
+  #viewport.dragging{cursor:grabbing}
+  #world{position:absolute;left:50%;top:50%;width:0;height:0;
+         transform:scale(var(--w,1));will-change:transform}
+
+  .scene{position:absolute;left:0;top:0;width:100vw;height:100vh;height:100dvh;
+         transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center}
+  .pw .scene{left:50%;top:50%}
+.beachunder{position:absolute;left:-500vw;top:-500vh;width:1000vw;height:1000vh;background:linear-gradient(155deg,#0a3d4d 0 32%,#3fb0b4 32% 55%,#9fd6d3 55% 63%,#dcc793 63% 100%)}
+  .walls{position:absolute;inset:0;cursor:pointer}
+  .art{position:absolute;border:0;padding:0;background:#141414;cursor:pointer;
+       box-shadow:0 0 0 .5vmin var(--frame),0 0 0 .8vmin var(--gold),0 1.2vmin 4vmin rgba(0,0,0,.55)}
+  .art svg,.art img{display:block;width:100%;height:100%;object-fit:cover}
+  .art:hover{filter:brightness(1.09)}
+  .sideL{left:5vw;top:15vh;width:24vmin;height:18vmin;transform:rotate(-2.4deg)}
+  .sideR{right:5vw;top:24vh;width:21vmin;height:15.5vmin;transform:rotate(2.1deg)}
+
+  .pw{position:absolute;left:50%;top:50%;width:100%;height:100%;
+      transform:translate(-50%,-50%) scale(.34);overflow:hidden;
+      box-shadow:0 0 0 3.4vmin var(--frame),0 0 0 4.2vmin var(--gold),0 2.5vmin 10vmin rgba(0,0,0,.65)}
+  .tag{position:absolute;left:50%;top:67.6vh;transform:translate(-50%,-50%);
+       background:linear-gradient(#dcbd7e,#a8874a);color:#241b10;cursor:pointer;white-space:nowrap;
+       font:700 1.35vmin/1 ui-serif,Georgia,serif;letter-spacing:.03em;
+       padding:.55vmin 1.2vmin;border-radius:.4vmin;box-shadow:0 .3vmin 1vmin rgba(0,0,0,.5)}
+  .plaque{position:absolute;left:50%;bottom:3.4vh;transform:translateX(-50%);cursor:pointer;
+          background:rgba(12,10,8,.72);border:1px solid rgba(184,147,90,.35);color:var(--ink);
+          font:500 1.7vmin/1.35 ui-serif,Georgia,serif;letter-spacing:.04em;
+          padding:.8vmin 1.7vmin;border-radius:.6vmin}
+  .plaque:hover,.tag:hover{filter:brightness(1.12)}
+
+  .chip{position:fixed;z-index:10;background:rgba(10,9,14,.66);border:1px solid rgba(184,147,90,.28);
+        color:var(--ink);border-radius:10px;padding:.7rem 1rem;font-size:.85rem;line-height:1.35;
+        backdrop-filter:blur(4px)}
+  #brand{top:calc(1.6vh + 58px);left:2vw}
+  #brand b{font:700 .95rem/1.2 ui-serif,Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+  #brand small{display:block;opacity:.62;font-size:.72rem;letter-spacing:.06em}
+  #depth{bottom:1.8vh;right:2vw;top:auto;font-variant-numeric:tabular-nums;transition:transform .25s}
+  #depth.flash{transform:scale(1.14)}
+  #caption{bottom:1.8vh;left:2vw}
+  #hint{bottom:1.8vh;left:50%;transform:translateX(-50%);opacity:.75;font-size:.78rem;text-align:center}
+  @media (max-width:720px){#hint{display:none}#caption{max-width:46vw}}
+
+  #toast{position:fixed;right:2vw;bottom:9vh;z-index:12;background:#171420;border:1px solid rgba(184,147,90,.4);
+         color:var(--ink);padding:.75rem 1.1rem;border-radius:10px;font-size:.85rem;opacity:0;
+         transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none;max-width:70vw}
+  #toast.show{opacity:1;transform:none}
+
+  #card{position:fixed;inset:0;z-index:20;display:none;place-items:center;
+        background:rgba(5,5,8,.72);backdrop-filter:blur(6px);padding:4vmin}
+  #card.open{display:grid}
+  .sheet{width:min(520px,94vw);max-height:88dvh;overflow:auto;background:#14121a;
+         border:1px solid rgba(184,147,90,.35);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .thumb{aspect-ratio:4/3;background:#0d0d12}
+  .thumb svg,.thumb img{width:100%;height:100%;display:block;object-fit:cover}
+  .body{padding:1.1rem 1.25rem 1.25rem}
+  .body h2{font:700 1.25rem/1.25 ui-serif,Georgia,serif}
+  .body .meta{opacity:.72;font-size:.85rem;margin-top:.3rem}
+  .buyrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+  .price{font:700 1.3rem/1 ui-serif,Georgia,serif;color:#efc35b}
+  .buy{background:var(--gold);color:#241b10;border:0;border-radius:9px;padding:.65rem 1.15rem;
+       font-weight:700;cursor:pointer}
+  .buy:hover{filter:brightness(1.08)}
+  .prov{opacity:.6;font-size:.78rem;margin-top:.9rem;line-height:1.45}
+  .close{position:absolute;top:.7rem;right:.9rem;background:transparent;border:0;font-size:1.6rem;
+         cursor:pointer;color:var(--ink);opacity:.7;line-height:1}
+  .sheetwrap{position:relative;width:min(520px,94vw)}
+  .art:focus-visible,.plaque:focus-visible,.tag:focus-visible,.buy:focus-visible{
+    outline:2px solid var(--gold);outline-offset:2px}
+
+  /* ===== site: salas, portas e painéis ===== */
+  #siteNav{position:fixed;top:10px;right:10px;z-index:60;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  #siteNav button{font:600 11px/1 -apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.4px;
+    color:#e8e2d6;background:rgba(10,10,15,.55);border:1px solid rgba(184,147,90,.35);
+    border-radius:999px;padding:7px 11px;cursor:pointer;backdrop-filter:blur(6px)}
+  #siteNav button.on{background:#b8935a;color:#161009;border-color:#b8935a}
+  #brand{top:calc(1.6vh + 58px)}
+
+  /* praia: a fachada do pavilhão de vidro é a porta de entrada */
+  .pw.facade{box-shadow:0 0 0 2.6vmin rgba(232,244,246,.34),0 0 0 3.4vmin rgba(244,250,252,.22),
+             0 0 0 4vmin rgba(36,27,16,.55),0 2.5vmin 12vmin rgba(0,0,0,.55)}
+  .pw.facade::after{content:'';position:absolute;inset:0;
+    background:linear-gradient(115deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.05) 28%,rgba(255,255,255,0) 46%,rgba(255,255,255,.12) 78%);
+    pointer-events:none}
+
+  /* vestíbulo de vidro: paredes de vidro com o mar do lado de fora */
+  .lobbywall{position:absolute;inset:0;overflow:hidden;
+    background:linear-gradient(180deg,#0d2b3d 0%,#12667a 30%,#3fb0b4 46%,#dcc793 56%,#a8895f 72%,#241b10 100%)}
+  .lobbywall::before{content:'';position:absolute;inset:0;opacity:.5;filter:blur(3px) saturate(1.05);
+    background:var(--praia,#0a3d4d)}
+  .lobbywall::after{content:'';position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(90deg,rgba(240,250,252,.16) 0 3px,rgba(240,250,252,0) 3px 11vw),
+      repeating-linear-gradient(0deg,rgba(240,250,252,.07) 0 2px,rgba(240,250,252,0) 2px 14vh),
+      linear-gradient(180deg,rgba(0,0,0,0) 43.4%,rgba(255,246,214,.28) 44%,rgba(255,246,214,.06) 45.5%,rgba(0,0,0,0) 47%),
+      radial-gradient(120% 70% at 50% 0%,rgba(255,246,220,.20),rgba(0,0,0,0) 55%),
+      radial-gradient(120% 60% at 50% 108%,rgba(0,0,0,.5),rgba(0,0,0,0) 60%)}
+  .pw.portal{box-shadow:0 0 0 2.2vmin rgba(232,244,246,.30),0 0 0 3vmin rgba(220,189,126,.55),
+             0 0 0 3.6vmin rgba(20,16,10,.6),0 2.5vmin 12vmin rgba(0,0,0,.6)}
+
+  /* portas laterais do vestíbulo */
+  .door{position:absolute;z-index:2;width:24vmin;height:30vmin;border:0;padding:0;cursor:pointer;
+        background:transparent;display:block;text-align:center}
+  .door .doorframe{position:absolute;inset:0;display:block;overflow:hidden;border-radius:1vmin;
+        box-shadow:0 0 0 .8vmin rgba(232,244,246,.32),0 0 0 1.3vmin rgba(184,147,90,.5),0 1vmin 4vmin rgba(0,0,0,.5);
+        background:#0d2b3d}
+  .door .doorframe::after{content:'';position:absolute;inset:0;
+        background:linear-gradient(115deg,rgba(255,255,255,.30),rgba(255,255,255,0) 45%)}
+  .door.acervo .doorframe{background:linear-gradient(180deg,#0a3d4d,#3fb0b4 55%,#dcc793)}
+  .door.sobre .doorframe{background:linear-gradient(180deg,#241b10,#4a3a22 60%,#b8935a)}
+  .door.hist .doorframe{background:linear-gradient(180deg,#1d1a2f,#3a332b 60%,#8d99ae)}
+  .door .doorlabel{position:absolute;left:50%;bottom:-5.2vmin;transform:translateX(-50%);
+        color:#f3ead9;font:700 1.6vmin/1.25 ui-serif,Georgia,serif;letter-spacing:.05em;white-space:nowrap;
+        text-shadow:0 .3vmin 1.4vmin rgba(0,0,0,.85)}
+  .door.dl{left:4vw;top:34vh}
+  .door.dr{right:4vw;top:34vh}
+  .door.dc{left:50%;top:80vh;transform:translateX(-50%);width:18vmin;height:13vmin}
+  .door.dl .doorlabel,.door.dr .doorlabel{bottom:-4.6vmin;font-size:1.5vmin}
+  .door:hover .doorframe{filter:brightness(1.15)}
+
+  /* salas estáticas: parede de vidro com a praia + painel de conteúdo */
+  .roomwall{position:absolute;inset:0}
+  .roomwall.glassview{overflow:hidden;
+    background:linear-gradient(180deg,#0a3d4d 0%,#12667a 34%,#3fb0b4 52%,#dcc793 66%,#1d160e 100%)}
+  .roomwall.glassview::before{content:'';position:absolute;inset:0;opacity:.42;filter:blur(2px);
+    background:var(--praia30,#0a3d4d)}
+  .roomwall.glassview::after{content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(240,250,252,.14) 0 3px,rgba(240,250,252,0) 3px 12vw),
+      radial-gradient(120% 60% at 50% 0%,rgba(255,246,220,.16),rgba(0,0,0,0) 55%),
+      radial-gradient(120% 70% at 50% 110%,rgba(0,0,0,.55),rgba(0,0,0,0) 62%)}
+  .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(760px,92vw);max-height:82dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;
+    background:rgba(12,10,8,.82);border:1px solid rgba(184,147,90,.35);border-radius:16px;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);padding:1.4rem 1.5rem 1.6rem;backdrop-filter:blur(5px)}
+  .panel h2{color:#e8e2d6;font:700 22px/1.25 Georgia,serif;margin:4px 0 8px}
+  .panel h3{color:#e8e2d6;font:700 15px/1.3 -apple-system,'Segoe UI',Roboto,sans-serif;margin:18px 0 6px}
+  .panel p,.panel li,.panel td,.panel th,.panel small{color:#cfc8ba;font:400 14px/1.55 -apple-system,'Segoe UI',Roboto,sans-serif}
+  .panel .meta{color:#8d99ae;font-size:12px;margin:2px 0 14px}
+  .panel .about .quote,.panel .quote{color:#e8e2d6;font:italic 15px/1.6 Georgia,serif;border-left:2px solid #b8935a;padding-left:12px;margin:14px 0}
+  .panel .chartcard{background:rgba(255,255,255,.04);border:1px solid rgba(184,147,90,.25);border-radius:14px;padding:14px 12px 6px;margin:6px 0 8px}
+  .panel .legend{display:flex;flex-wrap:wrap;gap:10px;padding:4px 6px 10px}
+  .panel .legend span{display:inline-flex;align-items:center;gap:6px;color:#cfc8ba;font-size:12px;cursor:pointer}
+  .panel .legend i{width:14px;height:4px;border-radius:2px;display:inline-block}
+  .chart path,.chart circle{transition:opacity .3s}
+  .chart.leg1 .s2,.chart.leg1 .s3{opacity:.15}.chart.leg2 .s1,.chart.leg2 .s3{opacity:.15}.chart.leg3 .s1,.chart.leg3 .s2{opacity:.15}
+  .works{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.works{grid-template-columns:1fr 1fr}}
+  .work{background:rgba(255,255,255,.045);border:1px solid rgba(184,147,90,.22);border-radius:14px;overflow:hidden}
+  .thumb{height:130px;background:#111 center/cover no-repeat;display:block;margin:0}
+  .workbody{padding:12px 14px 14px}
+  .chipx{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;color:#161009;background:#b8935a;border-radius:999px;padding:3px 9px;margin:0 6px 8px 0}
+  .chipx.sold{background:#6d5440;color:#f3ead9}
+  .chipx.out{background:#4a4a52;color:#e8e2d6}
+  .anchor{color:#8d99ae;font-size:12px;margin:6px 0 10px}
+  .buy{width:100%;background:#b8935a;color:#161009;font-weight:700;border:0;border-radius:10px;padding:10px 0;cursor:pointer;font-size:14px}
+  .buy.off{background:#3a332b;color:#a99f8c;cursor:default}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:#b8935a;font-size:12px;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:6px}
+  td,th{padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;font-size:12.5px}
+  th{color:#8d99ae;font-weight:600}
+  .hist{border-left:2px solid rgba(184,147,90,.4);margin:14px 0 0 8px;padding-left:16px}
+  .hist article{margin-bottom:18px}
+  .hist time{color:#b8935a;font-size:12px;font-weight:700}
+  .hist h4{color:#e8e2d6;font-size:14px;margin:2px 0}
+  .hist p{font-size:13px;color:#cfc8ba;margin:0}
+  .backdoor{top:auto;bottom:2.4vh}
+  @media (max-width:720px){.door .doorlabel{font-size:1.3vmin;bottom:-4.8vmin}.door.dl .doorlabel,.door.dr .doorlabel{font-size:1.3vmin}}
+
+  /* clarão do teletransporte */
+  #viewport.tp{animation:tpflash .45s ease-out}
+  @keyframes tpflash{0%{opacity:.15}100%{opacity:1}}
+  @media (max-width:720px){.panel{top:31vh;transform:translate(-50%,0);height:auto;max-height:66vh;padding-top:1vh}}
+  
