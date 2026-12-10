@@ -43,7 +43,7 @@
   #brand small{display:block;opacity:.62;font-size:.72rem;letter-spacing:.06em}
   #depth{bottom:1.8vh;right:2vw;top:auto;font-variant-numeric:tabular-nums;transition:transform .25s}
   #depth.flash{transform:scale(1.14)}
-  #caption{bottom:1.8vh;left:2vw}
+  #caption{bottom:1.8vh;left:2vw;max-width:56vw}
   #hint{bottom:1.8vh;left:50%;transform:translateX(-50%);opacity:.75;font-size:.78rem;text-align:center}
   @media (max-width:720px){#hint{display:none}#caption{max-width:46vw}}
 
@@ -177,4 +177,6 @@
   #viewport.tp{animation:tpflash .45s ease-out}
   @keyframes tpflash{0%{opacity:.15}100%{opacity:1}}
   @media (max-width:720px){.panel{top:31vh;transform:translate(-50%,0);height:auto;max-height:66vh;padding-top:1vh}}
-  
+
+  /* desktop: a dica sobe uma linha para não cruzar a legenda */
+  @media (min-width:721px){#hint{bottom:7vh}}
