@@ -24,9 +24,9 @@
   }
   function workCard(a){
     const th=a.img?`<img src="${a.img}" alt="${a.title}">`:svgFor(a);
-    const chips=[a.coll?`<span class="chip">${a.coll}</span>`:''];
-    if(a.status==='vendido')chips.push(`<span class="chip sold">Quadro vendido</span>`);
-    if(a.status==='vendido'&&a.coll&&!ARTWORKS.some(x=>x.coll===a.coll&&x.status!=='vendido'))chips.push(`<span class="chip out">Coleção esgotada</span>`);
+    const chips=[a.coll?`<span class="chipx">${a.coll}</span>`:''];
+    if(a.status==='vendido')chips.push(`<span class="chipx sold">Quadro vendido</span>`);
+    if(a.status==='vendido'&&a.coll&&!ARTWORKS.some(x=>x.coll===a.coll&&x.status!=='vendido'))chips.push(`<span class="chipx out">Coleção esgotada</span>`);
     const last=a.comps[a.comps.length-1];
     const priceLine=a.status==='vendido'?`<strong style="color:#e8e2d6">Vendida por ${money(a.soldFor)}</strong>`:`<strong style="color:#e8e2d6">Estimativa: ${money(a.price)}</strong>`;
     const anchor=last?`<p class="anchor">Âncora: leilão ${last.d} · ${money(last.r)} · ${last.h}</p>`:'';
