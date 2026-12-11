@@ -27,23 +27,24 @@
     const chips=[a.coll?`<span class="chipx">${a.coll}</span>`:''];
     if(a.status==='vendido')chips.push(`<span class="chipx sold">Quadro vendido</span>`);
     if(a.status==='vendido'&&a.coll&&!ARTWORKS.some(x=>x.coll===a.coll&&x.status!=='vendido'))chips.push(`<span class="chipx out">Coleção esgotada</span>`);
-    const last=a.comps[a.comps.length-1];
-    const priceLine=a.status==='vendido'?`<strong style="color:#e8e2d6">Vendida por ${money(a.soldFor)}</strong>`:`<strong style="color:#e8e2d6">Estimativa: ${money(a.price)}</strong>`;
+    const comps=a.comps||[];
+    const last=comps[comps.length-1];
+    const priceLine=a.status==='vendido'?`<strong style="color:#e8e2d6">Vendida por ${money(a.soldFor)}</strong>`:(a.price==null?`<strong style="color:#e8e2d6">Preço sob consulta</strong>`:`<strong style="color:#e8e2d6">Estimativa: ${money(a.price)}</strong>`);
     const anchor=last?`<p class="anchor">Âncora: leilão ${last.d} · ${money(last.r)} · ${last.h}</p>`:'';
-    const btn=a.status==='vendido'?`<button class="buy off" disabled>Vendida</button>`:`<button class="buy" data-buy="${a.title}">Comprar</button>`;
-    const det=a.comps.length?`<details><summary>Referências de leilão (transparência)</summary><table><tr><th>Ano</th><th>Casa</th><th>Resultado</th></tr>${a.comps.map(c=>`<tr><td>${c.d}</td><td>${c.h}</td><td>${money(c.r)}</td></tr>`).join('')}</table></details>`:'';
+    const btn=a.status==='vendido'?`<button class="buy off" disabled>Vendida</button>`:(a.price==null?'':`<button class="buy" data-buy="${a.title}">Comprar</button>`);
+    const det=comps.length?`<details><summary>Referências de leilão (transparência)</summary><table><tr><th>Ano</th><th>Casa</th><th>Resultado</th></tr>${comps.map(c=>`<tr><td>${c.d}</td><td>${c.h}</td><td>${money(c.r)}</td></tr>`).join('')}</table></details>`:'';
     return `<article class="work"><figure class="thumb" style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(th)}&quot;)"></figure>
       <div class="workbody"><h3 style="margin:0 0 2px">${a.title}</h3>
-      <p class="meta" style="margin:0 0 6px">${a.artist} · ${a.year} · ${a.medium}</p>
+      <p class="meta" style="margin:0 0 6px">${[a.artist,a.year,a.medium].filter(Boolean).join(' · ')}</p>
       <div>${chips.join('')}</div>${priceLine}${anchor}${btn}${det}</div></article>`;
   }
   function buildAcervo(){
     return `<h2>Acervo &amp; Mercado</h2>
     <p class="meta">Sala estática da galeria · preços de referência, sem a viagem</p>
     <div class="chartbox">${chartSVG()}</div>
-    <p class="meta">Preço médio por coleção, seguindo os resultados de leilão das obras do mesmo lote/coleção. <strong id="demoNote">Dados de demonstração — as séries reais entram com o acervo fotografado e os leilões verificados.</strong></p>
+    <p class="meta">Preço médio por coleção, seguindo os resultados de leilão das obras do mesmo lote/coleção. <strong id="demoNote">O gráfico e as referências de leilão usam dados fictícios de demonstração; as obras listadas abaixo já são do acervo real. Valores e referências entram quando os leilões forem verificados.</strong></p>
     <h3>Obras</h3>
-    <div class="works">${ARTWORKS.filter(a=>a.price!==null).map(workCard).join('')}</div>`;
+    <div class="works">${ARTWORKS.map(workCard).join('')}</div>`;
   }
   function buildSobre(){
     return `<h2>Sobre a galeria</h2>
@@ -51,18 +52,18 @@
     <p>A Galeria de Arte Praia dos Artistas é especializada em arte da Bahia. O nome vem da praia em Boca do Rio onde a galeria nasceu: a Praia dos Artistas, ponto de encontro de pintores, fotógrafos e gente do mar em Salvador.</p>
     <p class="quote">"Se aproxime!" — como dizemos no perfil. Aqui, o convite é literal: você entra.</p>
     <h3>O conceito do site</h3>
-    <p>O site é uma galeria de vidro à beira-mar, com vista para a Praia dos Artistas. Cada página é uma sala: você mergulha pelas portas, como na estrutura do Endless Paper, e dentro da sala da exposição imersiva a mecânica é a do Zoomquilt: a viagem infinita atravessa as coleções — maré, conchas, vento, noite, raízes, sertão — em loop, sem cortes. O menu do topo teletransporta entre as salas.</p>
+    <p>O site é uma galeria de vidro à beira-mar, com vista para a Praia dos Artistas. Cada página é uma sala: você mergulha pelas portas, como na estrutura do Endless Paper, e dentro da sala da exposição imersiva a mecânica é a do Zoomquilt: a viagem infinita atravessa o acervo real em loop, sem cortes. O menu do topo teletransporta entre as salas.</p>
     <h3>Mercado transparente</h3>
     <p>Os valores de cada obra são estimados com base em resultados de leilões passados e atuais de peças do mesmo lote e da mesma coleção. As referências ficam abertas na ficha de cada quadro: casa, data e resultado. O leilão recente e mais alto serve de âncora direta do preço — quem acompanha, vê o mercado se movendo como na bolsa.</p>
     <h3>Acervo completo</h3>
     <p>Obra vendida não sai de cena: mantém a etiqueta (quadro vendido, coleção esgotada), continua na viagem infinita e fica preservada no histórico da galeria.</p>
-    <p class="meta">Perfil: @arte_baiana · site em construção · obras-protótipo até a fotografia completa do acervo</p>`;
+    <p class="meta">Perfil: @arte_baiana · site em construção · títulos de trabalho; identificação, técnica e valores em calibração</p>`;
   }
   function buildHist(){
     const sold=ARTWORKS.filter(a=>a.status==='vendido');
     const items=[
-      {d:'dez 2026',t:'Site em construção',x:'Perfil @arte_baiana criado; galeria de salas em zoom e página de mercado em desenvolvimento. Abertura: Praia dos Artistas (Boca do Rio).'},
-      {d:'2027',t:'Fotografia do acervo',x:'Registro fotográfico completo das obras em Salvador; valores recalibrados com os leilões verificados da época.'},
+      {d:'dez 2026',t:'Site no ar com o acervo fotografado',x:'Viagem imersiva com 54 obras do acervo fotografadas; títulos de trabalho, identificação, técnica e valores em calibração.'},
+      {d:'2027',t:'Valores e referências',x:'Recalibragem dos valores com os leilões verificados da época; identificação de artista, ano e técnica obra a obra.'},
       ...sold.map(a=>({d:'set 2026',t:a.title+' vendida',x:'Venda por '+money(a.soldFor)+'. '+(a.coll?'Última obra da '+a.coll+' — coleção esgotada, etiqueta mantida na viagem.':'')}))
     ];
     return `<h2>Acervo completo &amp; Histórico</h2>
