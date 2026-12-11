@@ -36,7 +36,7 @@ function makeScene(ai){
   tag.textContent='À frente: '+nxt.title+(nxt.price==null?'':' — '+fmt(nxt.price));
   const plq=document.createElement('button'); plq.className='plaque'; plq.dataset.ai=ai;
   plq.setAttribute('aria-label',lbl(a));
-  plq.textContent=a.title+' · '+a.artist+', '+a.year;
+  plq.textContent=a.title+' · '+a.artist;
   s.appendChild(L); s.appendChild(R); s.appendChild(pw); s.appendChild(tag); s.appendChild(plq);
   s._pw=pw; s._ai=ai; s._pi=ai+2; s._own=1; s._uid=++UID;
   return s;
@@ -47,12 +47,12 @@ function accOf(i){                    /* escala acumulada da cena na posicao i d
 }
 
 /* ======== mapa de salas do site ========
-   caminho principal: 0 praia · 1 vestíbulo · 2..7 obras (ciclo da viagem)
+   caminho principal: 0 praia · 1 vestíbulo · 2..N+1 obras (ciclo da viagem)
    salas laterais (teleporte): 'acervo' · 'sobre' · 'hist'                */
 function nextOf(pi){
   if(pi===0)return 1;
   if(pi===1)return 2;
-  if(typeof pi==='number'){ if(pi>=2&&pi<7)return pi+1; if(pi===7)return 2; }
+  if(typeof pi==='number'){ if(pi>=2&&pi<N+2)return (pi===N+1)?2:pi+1; }
   return null;                                   /* salas laterais são folhas */
 }
 function prevOf(pi){
@@ -149,7 +149,7 @@ function roomChanged(){
   else if(pi===1)t='<strong>Vestíbulo de vidro</strong> · mergulhe pelo portal central ou escolha uma sala';
   else if(isArt(pi)){
     const cur=ARTWORKS[chain[p]._ai];
-    t='<strong>'+cur.title+'</strong> · '+cur.artist+', '+cur.year;
+    t='<strong>'+cur.title+'</strong> · '+cur.artist;
   }
   else if(pi==='acervo')t='<strong>Acervo & Mercado</strong> · sala estática com vista para a praia';
   else if(pi==='sobre')t='<strong>Sobre a galeria</strong>';
@@ -221,9 +221,9 @@ function openCard(i){
   const a=ARTWORKS[(i%N+N)%N];
   fill($('cardArt'),a);
   $('cardTitle').textContent=a.title;
-  $('cardMeta').textContent=a.artist+' · '+a.year+' · '+a.medium;
+  $('cardMeta').textContent=[a.artist,a.year,a.medium].filter(Boolean).join(' · ');
   if(a.price==null){
-    $('cardPrice').textContent='Cenário de abertura · não é uma obra à venda';
+    $('cardPrice').textContent='Preço sob consulta';
     $('buyBtn').style.display='none';
   }else if(a.status==='vendido'){
     $('cardPrice').textContent='Vendida por '+fmt(a.soldFor);
