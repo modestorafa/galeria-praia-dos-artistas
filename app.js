@@ -39,7 +39,7 @@
       <div>${chips.join('')}</div>${priceLine}${anchor}${btn}${det}</div></article>`;
   }
   function buildAcervo(){
-    return `<h2>Acervo &amp; Mercado</h2>
+    return `<h2>Mercado</h2>
     <p class="meta">Sala estática da galeria · preços de referência, sem a viagem</p>
     <div class="chartbox">${chartSVG()}</div>
     <p class="meta">Preço médio por coleção, seguindo os resultados de leilão das obras do mesmo lote/coleção. <strong id="demoNote">O gráfico e as referências de leilão usam dados fictícios de demonstração; as obras listadas abaixo já são do acervo real. Valores e referências entram quando os leilões forem verificados.</strong></p>
@@ -66,7 +66,7 @@
       {d:'2027',t:'Valores e referências',x:'Recalibragem dos valores com os leilões verificados da época; identificação de artista, ano e técnica obra a obra.'},
       ...sold.map(a=>({d:'set 2026',t:a.title+' vendida',x:'Venda por '+money(a.soldFor)+'. '+(a.coll?'Última obra da '+a.coll+' — coleção esgotada, etiqueta mantida na viagem.':'')}))
     ];
-    return `<h2>Acervo completo &amp; Histórico</h2>
+    return `<h2>Acervo</h2>
     <p class="meta">Tudo o que já passou pela galeria — e o que está por vir</p>
     <div class="hist">${items.map(i=>`<article><time>${i.d}</time><h4>${i.t}</h4><p>${i.x}</p></article>`).join('')}</div>`;
   }
@@ -78,5 +78,5 @@
   }
   const nav=document.getElementById('siteNav');
   nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.tp!=null)teleport(b.dataset.tp);});
-  if(typeof window!=='undefined')window.__BUILD={acervo:buildAcervo,sobre:buildSobre,hist:buildHist,wire};
+  if(typeof window!=='undefined')window.__BUILD={mercado:buildAcervo,sobre:buildSobre,acervo:buildHist,wire};
 })();
