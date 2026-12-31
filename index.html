@@ -14,8 +14,8 @@
   leva à sala da exposição imersiva, onde vale a mecânica Zoomquilt
   (inspiração: zoomquilt.org): a viagem infinita atravessa as coleções —
   maré, conchas, vento, noite, raízes, sertão — em loop, sem cortes.
-  Salas: Praia (entrada) · Vestíbulo · Exposição imersiva · Acervo & Mercado ·
-  Sobre · Acervo completo & Histórico. O menu do topo é um teletransporte
+  Salas: Praia (entrada) · Vestíbulo · Viagem (quadros que se aninham) · Passeio (salas decoradas) ·
+  Mercado · Acervo · Sobre. O menu do topo é um teletransporte
   (Endless Paper: "teleporte, depois deszoom").
   Arquivos: style.css (estilos) · data.js (obras + arte SVG) · engine.js
   (motor do zoom) · app.js (salas estáticas e menu). A versão de um arquivo
@@ -38,7 +38,7 @@
 <div class="chip" id="brand"><b>Galeria Praia dos Artistas</b><small>galeria de vidro à beira-mar · arte da Bahia</small></div>
 <div class="chip" id="depth">nível 0</div>
 <div class="chip" id="caption"></div>
-<div class="chip" id="hint">rode ou arraste para mergulhar · toque numa porta ou no menu para trocar de sala · toque numa obra para ver o preço</div>
+<div class="chip" id="hint">rode ou arraste para mergulhar · toque numa porta ou no menu para trocar de sala · toque no quadro para ver o preço</div>
 <div id="toast" role="status"></div>
 
 <div id="card" role="dialog" aria-modal="true" aria-label="Detalhes da obra">
@@ -62,9 +62,10 @@
 <nav id="siteNav" aria-label="Salas da galeria">
   <button data-tp="0">Início</button>
   <button data-tp="2">Viagem</button>
-  <button data-tp="acervo">Acervo &amp; Mercado</button>
+  <button data-tp="passeio">Passeio</button>
+  <button data-tp="mercado">Mercado</button>
+  <button data-tp="acervo">Acervo</button>
   <button data-tp="sobre">Sobre</button>
-  <button data-tp="hist">Acervo completo</button>
 </nav>
 
 <script src="data.js"></script>
